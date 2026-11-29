@@ -194,26 +194,18 @@ public class WeatherView extends JFrame implements WeatherObserver {
 
     /**
      * Displays an Observer notification on the Swing EDT.
-     * The parameter remains Object to match the team's existing interface.
      *
-     * @param data expected to be a non-null WeatherData value
+     * @param data the updated, non-null weather reading
      */
     @Override
-    public void onWeatherDataUpdated(Object data) {
-        Runnable update = () -> {
-            if (data instanceof WeatherData) {
-                weatherCard.showWeather((WeatherData) data);
-            } else {
-                weatherCard.showError("Unexpected weather data received");
-            }
-        };
+    public void onWeatherDataUpdated(WeatherData data) {
+        Runnable update = () -> weatherCard.showWeather(data);
         if (SwingUtilities.isEventDispatchThread()) {
             update.run();
         } else {
             SwingUtilities.invokeLater(update);
         }
     }
-
     /**
      * Displays a Model error on the Swing EDT.
      *

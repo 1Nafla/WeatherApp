@@ -12,12 +12,12 @@ public interface WeatherObserver {
      *
      * @param data the updated weather information
      */
-    void onWeatherDataUpdated(Object data);
+    void onWeatherDataUpdated(WeatherData data);
 
     /**
      * Called when a search or refresh operation fails.
      *
-     * @param errorMessage a user-friendly error description
+     * @param errorMessage a user-friendly error description; never null
      */
     void onError(String errorMessage);
 }

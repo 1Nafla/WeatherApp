@@ -32,6 +32,13 @@ public class FakeWeatherModel implements WeatherModelApi {
     }
 
     @Override
+    public void removeObserver(WeatherObserver observer) {
+        if (this.observer == observer) {
+            this.observer = null;
+        }
+    }
+
+    @Override
     public WeatherData getLatestData() {
         return latestData;
     }

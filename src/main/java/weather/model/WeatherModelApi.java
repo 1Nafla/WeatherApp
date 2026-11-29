@@ -2,10 +2,13 @@
 package weather.model;
 
 /**
- * Defines the operations available to the Controller.
+ * Defines the operations available to the Controller and the View.
  * This interface reduces coupling between the Controller and Model.
+ *
+ * It extends {@link WeatherSubject}, so every Model implementation is also
+ * the Subject of the Observer pattern (addObserver / removeObserver).
  */
-public interface WeatherModelApi {
+public interface WeatherModelApi extends WeatherSubject {
 
     /**
      * Searches for weather information by city name.
@@ -16,11 +19,6 @@ public interface WeatherModelApi {
      * Refreshes the currently selected city's weather.
      */
     void refreshCurrentCity();
-
-    /**
-     * Registers a View or another observer for updates.
-     */
-    void addObserver(WeatherObserver observer);
 
     /**
      * Returns the latest successfully selected weather data.

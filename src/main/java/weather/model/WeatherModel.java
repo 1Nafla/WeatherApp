@@ -56,6 +56,7 @@ public class WeatherModel implements WeatherModelApi {
     /**
      * Removes a previously registered observer.
      */
+    @Override
     public void removeObserver(WeatherObserver observer) {
         observers.remove(observer);
     }
